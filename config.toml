@@ -1,0 +1,35 @@
+SECRET_KEY = "django-insecure-a!oe%74vxmd_$wrp1e!smm(a=rk57krhc(!cjwf8^ra4o##i92"
+DEBUG = true
+INSTALLED_APPS = [
+    "blog.apps.BlogConfig",
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+]
+
+ALLOWED_HOSTS = []
+
+[DATABASES.default]
+ENGINE = "django.db.backends.sqlite3"
+NAME = "db.sqlite3"
+
+[[AUTH_PASSWORD_VALIDATORS]]
+NAME = "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"
+
+[[AUTH_PASSWORD_VALIDATORS]]
+NAME = "django.contrib.auth.password_validation.MinimumLengthValidator"
+
+[[AUTH_PASSWORD_VALIDATORS]]
+NAME = "django.contrib.auth.password_validation.CommonPasswordValidator"
+
+[[AUTH_PASSWORD_VALIDATORS]]
+NAME = "django.contrib.auth.password_validation.NumericPasswordValidator"
+
+#New Settings
+
+
+
+
