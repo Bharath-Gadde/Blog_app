@@ -1,6 +1,5 @@
 import tomllib
 
-
 """
 Django settings for django_project project.
 
@@ -104,3 +103,18 @@ STATIC_URL = "static/"
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# New Settings
+print("Hii , Mr.",config["firstname"],config["middlename"],config["lastname"])
+print("The setting 1 is ", config["setting1"])
+print("The setting 2 is ", config["setting2"])
+print("The setting 4 is ", config["setting3"])
+print("The setting 4 is ", config["setting4"])
+
+print("The Fruits and its prices are : ")
+fruits = config["fruits"]
+for i in range(len(fruits)):
+    print(fruits[i], config["fruits_prices"][i])
+print("Availability of fruits : ", config["fruits_available"])
+
+
