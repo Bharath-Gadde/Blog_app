@@ -13,18 +13,19 @@ INSTALLED_APPS = [
 ALLOWED_HOSTS = []
 
 #New Settings
-setting1 = "value1"
+setting1 = "This value is after the Development Upgrade"
 setting2 = "Hello"
-setting3 = 188
+setting3 = 250
 setting4 = 0
 
-fruits = ['apple','banana','pineapple']
-fruits_available = false
-fruits_prices = [100.5,55.8,110.23]
+fruits = ['apple','banana','pineapple','Mango','Sapota']
+fruits_available = true
+fruits_prices = [100.5,55.8,110.23,200,50]
 
 firstname = "Bharath"
 lastname = "Gadde"
-middlename = "Bannu"
+
+dob = 1987-07-05
 
 
 [DATABASES.default]
