@@ -4,15 +4,18 @@ import shutil
 import os
 from datetime import datetime
 
+current_datetime = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+
 DEFAULT_TOML = "D:/django_project/config.toml"
 USER_TOML = "C:/Users/bhara/OneDrive/Desktop/Example/user.toml"
-OUTPUT_TOML = "C:/Users/bhara/OneDrive/Desktop/Example/merged_output.toml"
-LOG_FILE = "C:/Users/bhara/OneDrive/Desktop/Example/merge_log.txt"
-BACKUP_FILE = "C:/Users/bhara/OneDrive/Desktop/Example/default_backup.toml"
+OUTPUT_TOML = "C:/Users/bhara/OneDrive/Desktop/output_log_and_backup_files_folder/merged_output.toml"
+LOG_FILE = f"C:/Users/bhara/OneDrive/Desktop/output_log_and_backup_files_folder/toml_merge_log_{current_datetime}.txt"
+DEFAULT_BACKUP_FILE = f"C:/Users/bhara/OneDrive/Desktop/output_log_and_backup_files_folder/bkp_{current_datetime}_default_config.toml"
+USER_BACKUP_FILE = f"C:/Users/bhara/OneDrive/Desktop/output_log_and_backup_files_folder/bkp_{current_datetime}_user_config.toml"
 
-#bkp_(datetimedd-mm-yy time)_(default/User)_(config.toml) - Backup fiels format ,No spaces in file name
-#toml_merge_log_(datetimedd-mm-yy time).txt
-#Log and output folder
+'''bkp_(datetimedd-mm-yy time)_(default/User)_(config.toml) - Backup files format ,No spaces in file name
+toml_merge_log_(datetimedd-mm-yy time).txt
+Log and output folder'''
 
 
 def merge_dicts(default_data, user_data, path=""):
@@ -24,7 +27,6 @@ def merge_dicts(default_data, user_data, path=""):
         # Case 1: Key not in user file → keep default
         if key not in user_data:
             merged[key] = default_value
-            log_action(f"'{current_path}' not in user config -> kept default value.")
             continue
 
         user_value = user_data[key]
@@ -36,12 +38,13 @@ def merge_dicts(default_data, user_data, path=""):
         # Case 3: Same type → update with user value
         if type(default_value) == type(user_value):
             merged[key] = user_value
-            log_action(f"'{current_path}' updated with user value: {user_value}")
+            if default_value != user_value:
+                log_action(f"'{current_path}' default value {default_value} updated with user value: {user_value} ")
 
         # Case 4: Type mismatch → update with user value
         else:
             merged[key] = default_value
-            log_action(f"'{current_path}' type mismatch ({type(default_value).__name__} vs {type(user_value).__name__}) → kept User Value.")
+            log_action(f"'{current_path}' type mismatch - default value {default_value} updated with user value: {user_value} ")
 
     return merged
 
@@ -58,16 +61,17 @@ def write_toml(filepath, data):
 
 def log_action(message):
     with open(LOG_FILE, "a") as log:
-        log.write(f"{datetime.now()} - {message}\n")
-
-
+        log.write(f"{current_datetime} - {message}\n")
 
 
 
 def main():
-    # 1️ Backup the default file
-    shutil.copy(DEFAULT_TOML, BACKUP_FILE)
-    log_action(f"Backup of default.toml created as '{BACKUP_FILE}'")
+    # 1️ Backup the default file and user file
+    shutil.copy(DEFAULT_TOML, DEFAULT_BACKUP_FILE)
+    log_action(f"Backup of default.toml {DEFAULT_TOML} created as '{DEFAULT_BACKUP_FILE}'")
+
+    shutil.copy(USER_TOML, USER_BACKUP_FILE)
+    log_action(f"Backup of user.toml {USER_TOML} created as '{USER_BACKUP_FILE}'")
 
     # 2️ Load both TOML files
     default_data = load_toml(DEFAULT_TOML)
