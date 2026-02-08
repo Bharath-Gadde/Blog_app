@@ -18,7 +18,7 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-with open(BASE_DIR / "config.toml", "rb") as f:
+with open("D:\django_project\django_project\config.toml", "rb") as f:
     config = tomllib.load(f)
 
 # Quick-start development settings - unsuitable for production
@@ -104,22 +104,5 @@ STATIC_URL = "static/"
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
-# New Settings
-print("Hii , Mr.",config["firstname"],config["lastname"])
-dob = config["dob"]
-today = date.today()
-age = today.year - dob.year - ((today.month, today.day) < (dob.month, dob.day))
-print("You are ",age,"old")
-print("The setting 1 is ", config["setting1"])
-print("The setting 2 is ", config["setting2"])
-print("The setting 4 is ", config["setting3"])
-print("The setting 4 is ", config["setting4"])
-
-print("The Fruits and its prices are : ")
-fruits = config["fruits"]
-for i in range(len(fruits)):
-    print(fruits[i], config["fruits_prices"][i])
-print("Availability of fruits : ", config["fruits_available"])
 
 
